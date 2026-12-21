@@ -134,6 +134,15 @@ apply_chrome (void)
 		else
 			gtk_widget_remove_css_class (GTK_WIDGET (window), "cf-continuous-corners");
 
+		/* Translucency needs a compositor: without one the alpha fill would
+		 * smear whatever the window manager left behind, so the window keeps
+		 * the same opaque colour the toolkit falls back to for
+		 * reduce-transparency. */
+		if (gdk_display_is_composited (display))
+			gtk_widget_remove_css_class (GTK_WIDGET (window), "cf-opaque");
+		else
+			gtk_widget_add_css_class (GTK_WIDGET (window), "cf-opaque");
+
 		center_window_controls (GTK_WIDGET (window));
 		cf_blur_apply (window);
 	}

@@ -17,9 +17,9 @@ Description: Native application store for Cutefish OS
  applications and add-ons from APT and Flatpak repositories, with offline
  updates, firmware upgrades and driver support through PackageKit and fwupd.
  .
- The interface follows the Cutefish design language - 14px glassy cards, pill
- controls, Cutefish window buttons - and reads light/dark mode, the accent
- colour and the coloured window controls live from the
+ The interface follows the Cutefish design language - a Library sidebar, 14px
+ glassy cards, pill controls, Cutefish window buttons - and reads light/dark
+ mode, the accent colour and the coloured window controls live from the
  org.cutefish.Services.Appearance service.  It asks the Cutefish compositor to
  blur behind the window, falling back to the KDE blur-behind hint on X11.
  .

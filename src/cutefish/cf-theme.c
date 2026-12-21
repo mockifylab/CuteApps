@@ -100,7 +100,7 @@ cf_theme_light (CfTheme *t)
 	set_rgba (&t->alternate_background, 0xF2F4F5, 1.0);
 	set_rgba (&t->text, 0x323238, 1.0);
 	set_rgba (&t->disabled_text, 0x64646E, 1.0);
-	set_rgba (&t->highlight, 0x1A76FF, 1.0);
+	set_rgba (&t->highlight, 0x35BF56, 1.0);
 	set_rgba (&t->highlighted_text, 0xFFFFFF, 1.0);
 	t->continuous_corners = TRUE;
 	t->reduce_transparency = FALSE;
@@ -118,7 +118,7 @@ cf_theme_dark (CfTheme *t)
 	set_rgba (&t->alternate_background, 0x3C3C3D, 1.0);
 	set_rgba (&t->text, 0xFFFFFF, 1.0);
 	set_rgba (&t->disabled_text, 0x888888, 1.0);
-	set_rgba (&t->highlight, 0x1A76FF, 1.0);
+	set_rgba (&t->highlight, 0x35BF56, 1.0);
 	set_rgba (&t->highlighted_text, 0xFFFFFF, 1.0);
 	t->continuous_corners = TRUE;
 	t->reduce_transparency = FALSE;
@@ -242,6 +242,24 @@ cf_theme_build_css (const CfTheme *t)
 	append_color_a (s, "cf_row_active",    &t->text,      0.10);
 	append_color_a (s, "cf_warning_bg",    &amber,        0.18);
 	append_color_a (s, "cf_error_bg",      &t->destructive, 0.16);
+
+	/* libadwaita paints the parts of a window this stylesheet does not reach —
+	 * the view switcher's indicator and its counter, a selected row, a link —
+	 * from its own named colours.  Handing it the Cutefish palette under those
+	 * names is what keeps them from staying GNOME blue. */
+	append_color (s, "accent_bg_color",    &t->highlight);
+	append_color (s, "accent_fg_color",    &t->highlighted_text);
+	append_color (s, "accent_color",       &t->highlight);
+	append_color (s, "window_bg_color",    &t->background);
+	append_color (s, "window_fg_color",    &t->text);
+	append_color (s, "view_bg_color",      &t->background);
+	append_color (s, "view_fg_color",      &t->text);
+	append_color (s, "headerbar_bg_color", &t->background);
+	append_color (s, "headerbar_fg_color", &t->text);
+	append_color (s, "card_bg_color",      &t->second_background);
+	append_color (s, "card_fg_color",      &t->text);
+	append_color (s, "dialog_bg_color",    &t->second_background);
+	append_color (s, "popover_bg_color",   &t->second_background);
 	g_string_append (s, "\n");
 
 	g_string_append (s, cf_theme_base_css ());
@@ -263,9 +281,15 @@ cf_theme_apply (GdkDisplay *display, const CfTheme *t)
 	gtk_css_provider_load_from_string (provider, css);
 
 	if (!added) {
+		/* USER, not APPLICATION: GTK 4 resolves two providers at the same
+		 * priority by registration order rather than by specificity, and
+		 * the widgets this fork inherits install their own stylesheet at
+		 * APPLICATION priority once a window exists.  The Cutefish tokens
+		 * have to win over that, and over nothing else — per-app colours
+		 * from AppStream still reach the widgets that set them. */
 		gtk_style_context_add_provider_for_display (display,
 							    GTK_STYLE_PROVIDER (provider),
-							    GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
+							    GTK_STYLE_PROVIDER_PRIORITY_USER);
 		added = TRUE;
 	}
 

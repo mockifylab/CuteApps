@@ -33,8 +33,11 @@ G_BEGIN_DECLS
 #define CF_CONTROL_SPACING   6
 #define CF_CONTROL_DOT_SIZE 14
 
-/* ui/theme.h: accent::blue, the default highlight. */
+/* ui/theme.h: accent::blue, the toolkit's own default. */
 #define CF_ACCENT_BLUE_HEX   "#1A76FF"
+/* accent::green — the colour Cutefish OS ships its apps with, and therefore the
+ * fallback when no appearance service is around to say otherwise. */
+#define CF_ACCENT_GREEN_HEX  "#35BF56"
 
 typedef struct {
 	gboolean  dark;

@@ -18,20 +18,28 @@ it:
 |---|---|
 | **Identity** | `cuteapps` binary, `com.cutefish.CuteApps` application id, `Name=CuteApps` desktop entry and window title |
 | **Look** | Cutefish design tokens: 14px window and card radii, 8/10/12px inner radii, 6/9/12px spacing, pill buttons, translucent glass surfaces |
-| **Window controls** | 22px rounded control plates with 14px coloured dots (close `#EE5A6A`, minimise `#F4B63F`, maximise `#3CC68A`), centred in a flat headerbar with a hairline separator |
+| **Shell** | a Library sidebar on the left — the current page filled with the desktop accent — a centred bold pane title, a pill search field and flat rounded cards, the way Files, Calendar and Disk Utility lay themselves out |
+| **Window controls** | 26px circular controls with their glyph (close `✕`, minimise `−`, maximise `▢`) at the window's start, 6px apart; with coloured controls enabled they become 14px dots (`#EE5A6A`, `#F4B63F`, `#3CC68A`) and the glyph returns under the pointer |
 | **Live theming** | dark mode, accent colour, coloured window controls and transparency followed over D-Bus from `org.cutefish.Services.Appearance` — no restart |
 | **Blur** | `cutefish-surface-blur-v1` on Wayland, `_KDE_NET_WM_BLUR_BEHIND_REGION` with rounded corners on X11 |
-| **Package** | `cuteapps_1.0.0-1_amd64.deb` for Debian 13 / Cutefish OS, replacing `gnome-software` |
+| **Package** | `cuteapps_1.1.0-1_amd64.deb` for Debian 13 / Cutefish OS, replacing `gnome-software` |
 
 ## Screenshots
 
 Light and dark, both captured from the packaged build. The second frame is the
 same running window after `org.cutefish.Services.Appearance` switched to dark
-mode with the Fern Green accent and coloured window controls — no restart.
+mode with the Fern Green accent — no restart.
 
 | Light | Dark (live switch) |
 |---|---|
 | ![CuteApps in light mode](docs/screenshots/cuteapps-light.png) | ![CuteApps in dark mode](docs/screenshots/cuteapps-dark.png) |
+
+Under 700px the sidebar folds into a bottom switcher, so the store stays usable
+in a narrow window or on a small screen.
+
+| Updates | Narrow window |
+|---|---|
+| ![CuteApps updates page](docs/screenshots/cuteapps-updates.png) | ![CuteApps in a narrow window](docs/screenshots/cuteapps-narrow.png) |
 
 ## Contents
 
@@ -48,12 +56,12 @@ mode with the Fern Green accent and coloured window controls — no restart.
 
 ## Install
 
-Grab `cuteapps_1.0.0-1_amd64.deb` from the
+Grab `cuteapps_1.1.0-1_amd64.deb` from the
 [latest release](https://github.com/mockifylab/CuteApps/releases) and install it
 with apt, which resolves the dependencies for you:
 
 ```bash
-sudo apt install ./cuteapps_1.0.0-1_amd64.deb
+sudo apt install ./cuteapps_1.1.0-1_amd64.deb
 ```
 
 The package `Conflicts`/`Replaces`/`Breaks` `gnome-software` and the earlier
@@ -115,7 +123,7 @@ shared-library dependencies with `dpkg-shlibdeps`, and builds the `.deb` with
 `dpkg-deb`:
 
 ```bash
-./packaging/build-deb.sh -o artifacts          # artifacts/cuteapps_1.0.0-1_amd64.deb
+./packaging/build-deb.sh -o artifacts          # artifacts/cuteapps_1.1.0-1_amd64.deb
 ./packaging/build-deb.sh -o artifacts -r 2     # custom Debian revision
 ```
 
@@ -171,7 +179,7 @@ Cutefish accents are `#1A76FF #FF5C6D #35BF56 #8266FF #CA64AC #FEA042 #4F596B`.
 When the service is absent the built-in light theme and blue accent are used.
 
 **`cf-chrome`** applies the Cutefish window chrome: the headerbar styling, the
-22px control plates with centred 14px dots, and — if you prefer the window
+26px circular window controls (14px dots when coloured controls are on), and — if you prefer the window
 manager to draw the decorations — server-side decorations via
 `CUTEFISH_SOFTWARE_SSD=1`.
 
@@ -227,8 +235,8 @@ the GitHub Release for that tag and attaches `cuteapps_<version>_amd64.deb` as a
 downloadable asset:
 
 ```bash
-git tag -a v1.0.0 -m "CuteApps 1.0.0"
-git push origin v1.0.0
+git tag -a v1.1.0 -m "CuteApps 1.1.0"
+git push origin v1.1.0
 ```
 
 ## Upstream and license

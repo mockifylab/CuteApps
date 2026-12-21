@@ -5,8 +5,11 @@
  * dark mode or the accent rewrites the palette block and leaves this file
  * alone.
  *
- * Radii and spacing are the toolkit's: small 8, medium 10, big 12, huge 14,
- * window 14; spacing 6, 9, 12.
+ * The shapes are the toolkit's too: small 8, medium 10, big 12, huge 14,
+ * window 14; spacing 6, 9, 12.  What the toolkit draws and this file imitates
+ * is visible in its own apps — the circular window controls and the pill
+ * search of Files, the segmented Day/Week/Month/Year switcher of Calendar, the
+ * accent-filled sidebar row of Disk Utility, the flat cards of Clock.
  */
 
 /* ————————————————————————— window ————————————————————————— */
@@ -53,9 +56,12 @@ message.background {
 
 /* ————————————————————————— header bar ————————————————————————— */
 
+/* Cutefish toolbars are the same colour as the window and are separated from
+ * the content by nothing but a hairline; the title sits in the middle of the
+ * pane it belongs to. */
 window.cutefish headerbar,
 window.cutefish .titlebar {
-  min-height: 46px;
+  min-height: 47px;
   padding-left: 12px;
   padding-right: 12px;
   border: none;
@@ -77,33 +83,42 @@ window.cutefish .top-bar {
   border-bottom: 1px solid @cf_separator;
 }
 
-window.cutefish headerbar .title {
+window.cutefish headerbar .title,
+window.cutefish headerbar windowtitle {
   font-weight: bold;
+  font-size: 1.05em;
   color: @cf_text;
 }
 
+window.cutefish headerbar windowtitle .subtitle {
+  font-weight: normal;
+  font-size: 0.85em;
+  color: @cf_text_dim;
+}
+
 /* ————————————————————— window controls —————————————————————
- * 22 logical pixels each, 6 apart, the plate style with a glyph; the coloured
- * style is a 14 pixel dot with the glyph only under the pointer. */
+ * The toolkit draws three circles at a window's start, 26 logical pixels
+ * across, 6 apart, each with its glyph; the coloured style is a 14 pixel dot
+ * with the glyph only under the pointer. */
 
 window.cutefish windowcontrols {
   margin: 0;
 }
 
 window.cutefish windowcontrols button {
-  min-width: 22px;
-  min-height: 22px;
+  min-width: 26px;
+  min-height: 26px;
   padding: 0;
   /* GTK 4 has no CSS spacing for boxes, so the toolkit's 6 px between window
    * controls is carried by the buttons themselves. */
   margin: 0 3px;
-  border: 1px solid @cf_separator;
-  border-radius: 8px;
+  border: none;
+  border-radius: 9999px;
   background-color: @cf_control;
   background-image: none;
   box-shadow: none;
   color: @cf_text;
-  -gtk-icon-size: 16px;
+  -gtk-icon-size: 15px;
 }
 
 window.cutefish windowcontrols button:hover {
@@ -118,8 +133,7 @@ window.cutefish.cf-colored-controls windowcontrols button {
   min-width: 14px;
   min-height: 14px;
   margin: 0 1px;
-  border-radius: 7px;
-  border-width: 0;
+  border-radius: 9999px;
   color: transparent;
   -gtk-icon-size: 0;
 }
@@ -143,6 +157,85 @@ window.cutefish.cf-colored-controls windowcontrols button.maximize {
 window.cutefish.cf-colored-controls windowcontrols button:disabled {
   background-color: @cf_control;
   opacity: 0.4;
+}
+
+/* ————————————————————————— sidebar —————————————————————————
+ * Files, Disk Utility and the rest of the suite put their navigation in a
+ * column under the window controls: a dim heading, then rows rounded at 10,
+ * the current one filled with the accent. */
+
+window.cutefish .cf-sidebar {
+  background-color: @cf_background;
+  border-right: 1px solid @cf_separator;
+}
+
+window.cutefish .cf-sidebar headerbar {
+  border-bottom: none;
+}
+
+window.cutefish .cf-nav-heading {
+  font-weight: bold;
+  font-size: 0.85em;
+  color: @cf_text_dim;
+}
+
+window.cutefish .cf-nav-list,
+window.cutefish .cf-nav-list > row {
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+window.cutefish .cf-nav-list row {
+  border-radius: 10px;
+  margin: 2px 0;
+  padding: 8px 10px;
+  color: @cf_text;
+}
+
+window.cutefish .cf-nav-list row + row {
+  border-top: none;
+}
+
+window.cutefish .cf-nav-list row:hover {
+  background-color: @cf_control_hover;
+}
+
+window.cutefish .cf-nav-list row:active {
+  background-color: @cf_control_press;
+}
+
+window.cutefish .cf-nav-list row:selected {
+  background-color: @cf_accent;
+  color: @cf_on_accent;
+}
+
+window.cutefish .cf-nav-list row:selected label,
+window.cutefish .cf-nav-list row:selected image {
+  color: @cf_on_accent;
+}
+
+window.cutefish .cf-nav-list row image {
+  -gtk-icon-size: 16px;
+  color: @cf_text_dim;
+}
+
+window.cutefish .cf-nav-list row:selected image {
+  color: @cf_on_accent;
+}
+
+window.cutefish .cf-nav-badge {
+  background-color: @cf_accent;
+  color: @cf_on_accent;
+  border-radius: 9999px;
+  padding: 1px 8px;
+  margin-right: 2px;
+  font-weight: bold;
+  font-size: 0.8em;
+}
+
+window.cutefish .cf-nav-list row:selected .cf-nav-badge {
+  background-color: rgba(255, 255, 255, 0.24);
 }
 
 /* ————————————————————————— buttons ————————————————————————— */
@@ -231,13 +324,24 @@ togglebutton.circular {
   min-height: 24px;
 }
 
+/* Every icon-only button in a Cutefish toolbar is a circle, the way Files
+ * draws its back, forward and view buttons. */
+window.cutefish headerbar button.image-button,
+window.cutefish headerbar button.flat:not(.text-button),
+window.cutefish headerbar menubutton > button {
+  border-radius: 9999px;
+  min-width: 34px;
+  min-height: 34px;
+  padding: 6px;
+}
+
 /* A sidebar entry is a row, not a button; the toolkit rounds it at 8. */
 .navigation-sidebar button,
 .sidebar button {
   border-radius: 8px;
 }
 
-/* ————————————————————————— entries ————————————————————————— */
+/* ——————————————————————— entries, search ——————————————————————— */
 
 entry,
 spinbutton,
@@ -261,6 +365,43 @@ entry image {
   color: @cf_text_dim;
 }
 
+/* The search field is a pill, as in Calendar's "Search events" and Files'
+ * toolbar entry, and it lives in a band of its own under the header.
+ *
+ * GtkSearchBar puts its child in a box inside a revealer, and the theme gives
+ * that box a plate of its own; a Cutefish band is the window colour, so every
+ * node on the way is stripped back and the band keeps only its spacing. */
+window.cutefish searchbar,
+window.cutefish searchbar > revealer,
+window.cutefish searchbar > revealer > box {
+  background: none;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+/* The band's room belongs to the box inside the revealer, so that it collapses
+ * with the animation instead of leaving an empty strip under the header. */
+window.cutefish searchbar > revealer > box {
+  padding: 6px 12px;
+}
+
+window.cutefish entry.cf-search {
+  border-radius: 9999px;
+  padding: 8px 16px;
+  min-height: 22px;
+  background-color: @cf_control;
+}
+
+window.cutefish entry.cf-search:focus-within {
+  background-color: @cf_surface;
+}
+
+window.cutefish entry.cf-search image {
+  margin-right: 4px;
+}
+
 /* ————————————————————— lists, cards, rows ————————————————————— */
 
 card,
@@ -280,6 +421,7 @@ list {
   background-color: @cf_card;
   border-radius: 14px;
   border: 1px solid @cf_card_border;
+  box-shadow: none;
 }
 
 boxedlist row,
@@ -330,35 +472,113 @@ stackswitcher {
   background-color: @cf_accent_select;
 }
 
-/* ————————————————————————— tiles —————————————————————————
- * Category and featured tiles are the big radius with pill-ish padding. */
+/* ————————————————— segmented switchers —————————————————
+ * Calendar's Day/Week/Month/Year and Clock's World Clock/Alarms/Stopwatch are
+ * one pill holding pills: the trough is the control colour, the checked button
+ * is raised out of it.  This is what the narrow layout's bottom bar looks like. */
 
-.context-tile,
-.category-tile,
-applicationtile,
-box.context-tile {
-  border-radius: 14px;
-  background-color: @cf_card;
-  border: 1px solid @cf_card_border;
-  padding: 12px;
+window.cutefish stackswitcher,
+window.cutefish .view-switcher {
+  background-color: @cf_control;
+  border-radius: 9999px;
+  padding: 3px;
+  margin: 6px;
 }
 
-.context-tile:hover,
-.category-tile:hover,
-applicationtile:hover {
+window.cutefish stackswitcher > button,
+window.cutefish .view-switcher > button {
+  border-radius: 9999px;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 5px 14px;
+  color: @cf_text_dim;
+}
+
+window.cutefish stackswitcher > button:checked,
+window.cutefish .view-switcher > button:checked {
+  background-color: @cf_alt;
+  color: @cf_text;
+}
+
+window.cutefish banner revealer box,
+window.cutefish .banner {
+  border-radius: 9999px;
+}
+
+/* ————————————————————————— tiles —————————————————————————
+ * Upstream paints the category tiles with per-category gradients.  Cutefish
+ * has no gradients anywhere: a tile is a card, and the accent is reserved for
+ * things the user has selected. */
+
+window.cutefish .category-tile,
+window.cutefish .context-tile,
+window.cutefish applicationtile,
+window.cutefish box.context-tile {
+  border-radius: 14px;
+  background-color: @cf_card;
+  background-image: none;
+  border: 1px solid @cf_card_border;
+  box-shadow: none;
+  color: @cf_text;
+  font-weight: bold;
+  padding: 18px 12px;
+}
+
+window.cutefish .category-tile.category-create,
+window.cutefish .category-tile.category-develop,
+window.cutefish .category-tile.category-learn,
+window.cutefish .category-tile.category-play,
+window.cutefish .category-tile.category-socialize,
+window.cutefish .category-tile.category-work,
+window.cutefish .category-tile.category-add-ons,
+window.cutefish .category-tile.category-support {
+  background-color: @cf_card;
+  background-image: none;
+  color: @cf_text;
+}
+
+window.cutefish .category-tile:hover,
+window.cutefish .context-tile:hover,
+window.cutefish applicationtile:hover {
   background-color: @cf_control_hover;
+  background-image: none;
+}
+
+window.cutefish .category-tile:active,
+window.cutefish .context-tile:active,
+window.cutefish applicationtile:active {
+  background-color: @cf_control_press;
+  background-image: none;
+}
+
+window.cutefish .category-tile label,
+window.cutefish applicationtile label {
+  color: @cf_text;
+}
+
+/* The tile icons keep their own colour, but sit on a card rather than on a
+ * gradient, so they need room of their own. */
+window.cutefish .category-tile image {
+  -gtk-icon-size: 32px;
+  margin-bottom: 6px;
 }
 
 /* ————————————————————— banners and infobars ————————————————————— */
 
+/* AdwBanner sizes itself, so nothing is added to its node but the fill: padding
+ * there would show as an empty pill whenever the banner has nothing to say. */
 banner,
 infobar > revealer > box {
   background-color: @cf_alt;
   border: none;
   border-radius: 12px;
   margin: 6px;
-  padding: 9px 12px;
   color: @cf_text;
+}
+
+infobar > revealer > box {
+  padding: 9px 12px;
 }
 
 infobar.warning > revealer > box {
@@ -367,6 +587,38 @@ infobar.warning > revealer > box {
 
 infobar.error > revealer > box {
   background-color: @cf_error_bg;
+}
+
+/* ————————————————————————— headings —————————————————————————
+ * A Cutefish page names itself at the top in heavy type — "December 2026",
+ * "Cutefish", "Software Update" — and everything under it is quieter. */
+
+window.cutefish .title-1,
+window.cutefish .title-2,
+window.cutefish .title-3,
+window.cutefish .title,
+window.cutefish heading {
+  color: @cf_text;
+}
+
+window.cutefish .title-1 {
+  font-weight: 800;
+}
+
+window.cutefish .title-2,
+window.cutefish .title-3 {
+  font-weight: bold;
+}
+
+window.cutefish .heading,
+window.cutefish .cf-section-heading {
+  font-weight: bold;
+  color: @cf_text;
+}
+
+window.cutefish .caption,
+window.cutefish .subtitle {
+  color: @cf_text_dim;
 }
 
 /* ————————————————————————— misc ————————————————————————— */
@@ -428,19 +680,6 @@ label {
 
 .dim-label,
 dim-label {
-  color: @cf_text_dim;
-}
-
-window.cutefish .title-1,
-window.cutefish .title-2,
-window.cutefish .title-3,
-window.cutefish .title,
-window.cutefish heading {
-  color: @cf_text;
-}
-
-window.cutefish .caption,
-window.cutefish .subtitle {
   color: @cf_text_dim;
 }
 

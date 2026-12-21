@@ -108,6 +108,10 @@ struct _GsShell
 	GtkWidget		*primary_menu;
 	GtkWidget		*sub_header;
 	GtkWidget		*sub_page_header_title;
+	GtkWidget		*sidebar_split_view;
+	GtkWidget		*sidebar_nav;
+	GtkWidget		*sidebar_updates_badge;
+	GtkWidget		*main_title;
 
 	gboolean		 activate_after_setup;
 	gboolean		 is_narrow;
@@ -453,6 +457,53 @@ update_header_widgets (GsShell *shell)
 }
 
 static void
+gs_shell_sync_sidebar (GsShell *shell)
+{
+	GtkListBoxRow *row;
+	guint index = 0;
+	const char *title = _("Explore");
+
+	if (shell->sidebar_nav == NULL)
+		return;
+
+	/* Search results belong to Explore, and so does every page reached from
+	 * a category or a detail view; only the two other modes move it. */
+	switch (gs_shell_get_mode (shell)) {
+	case GS_SHELL_MODE_INSTALLED:
+		index = 1;
+		break;
+	case GS_SHELL_MODE_UPDATES:
+		index = 2;
+		break;
+	default:
+		index = 0;
+		break;
+	}
+
+	row = gtk_list_box_get_row_at_index (GTK_LIST_BOX (shell->sidebar_nav), index);
+	if (row != NULL)
+		gtk_list_box_select_row (GTK_LIST_BOX (shell->sidebar_nav), row);
+
+	/* Cutefish names the pane after what it shows: "Home", "Disk Utility",
+	 * "Software Update".  Do the same over the content header. */
+	switch (gs_shell_get_mode (shell)) {
+	case GS_SHELL_MODE_INSTALLED:
+		title = _("Installed");
+		break;
+	case GS_SHELL_MODE_UPDATES:
+		title = _("Updates");
+		break;
+	default:
+		title = _("Explore");
+		break;
+	}
+
+	if (shell->main_title != NULL)
+		adw_window_title_set_title (ADW_WINDOW_TITLE (shell->main_title),
+					    _(title));
+}
+
+static void
 stack_notify_visible_child_cb (GObject    *object,
                                GParamSpec *pspec,
                                gpointer    user_data)
@@ -526,6 +577,8 @@ stack_notify_visible_child_cb (GObject    *object,
 	shell->sub_page_header_title_binding = g_object_bind_property (adw_view_stack_get_visible_child (shell->stack_sub), "title",
 								       shell->sub_page_header_title, "label",
 								       G_BINDING_SYNC_CREATE);
+
+	gs_shell_sync_sidebar (shell);
 
 	/* refresh the updates bar when moving out of the loading mode, but only
 	 * if the Mogwai scheduler state is already known, to avoid spuriously
@@ -2140,6 +2193,13 @@ updates_page_notify_counter_cb (GObject    *obj,
 
 	stack_page = adw_view_stack_get_page (shell->stack_main, GTK_WIDGET (page));
 	adw_view_stack_page_set_needs_attention (stack_page, needs_attention);
+
+	/* The sidebar row carries the same count the switcher badge used to. */
+	if (shell->sidebar_updates_badge != NULL) {
+		g_autofree gchar *text = g_strdup_printf ("%u", gs_page_get_counter (page));
+		gtk_label_set_text (GTK_LABEL (shell->sidebar_updates_badge), text);
+		gtk_widget_set_visible (shell->sidebar_updates_badge, needs_attention);
+	}
 }
 
 static void
@@ -2643,6 +2703,10 @@ gs_shell_class_init (GsShellClass *klass)
 	gtk_widget_class_bind_template_child (widget_class, GsShell, primary_menu);
 	gtk_widget_class_bind_template_child (widget_class, GsShell, sub_header);
 	gtk_widget_class_bind_template_child (widget_class, GsShell, sub_page_header_title);
+	gtk_widget_class_bind_template_child (widget_class, GsShell, sidebar_split_view);
+	gtk_widget_class_bind_template_child (widget_class, GsShell, sidebar_nav);
+	gtk_widget_class_bind_template_child (widget_class, GsShell, sidebar_updates_badge);
+	gtk_widget_class_bind_template_child (widget_class, GsShell, main_title);
 
 	gtk_widget_class_bind_template_child_full (widget_class, "overview_page", FALSE, G_STRUCT_OFFSET (GsShell, pages[GS_SHELL_MODE_OVERVIEW]));
 	gtk_widget_class_bind_template_child_full (widget_class, "updates_page", FALSE, G_STRUCT_OFFSET (GsShell, pages[GS_SHELL_MODE_UPDATES]));
