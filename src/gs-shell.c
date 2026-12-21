@@ -702,7 +702,7 @@ static void
 gs_shell_plugin_events_restart_required_cb (GsShell *shell)
 {
 	g_autoptr(GError) error = NULL;
-	if (!g_spawn_command_line_async (LIBEXECDIR "/cutefish-software-restarter", &error))
+	if (!g_spawn_command_line_async (LIBEXECDIR "/cuteapps-restarter", &error))
 		g_warning ("failed to restart: %s", error->message);
 }
 

@@ -262,14 +262,14 @@ about_activated (GSimpleAction *action,
 adw_show_about_dialog (GTK_WIDGET (app->main_window),
 		       "application-name", g_get_application_name (),
 		       "application-icon", APPLICATION_ID,
-		       "developer-name", _("The GNOME Project"),
+		       "developer-name", _("mockifylab"),
 		       "version", get_version(),
-		       "website", "https://apps.gnome.org/Software",
-		       "support-url", "https://discourse.gnome.org/tag/gnome-software",
-		       "issue-url", "https://gitlab.gnome.org/GNOME/gnome-software/-/issues",
+		       "website", "https://github.com/mockifylab/CuteApps",
+		       "support-url", "https://github.com/mockifylab/CuteApps/issues",
+		       "issue-url", "https://github.com/mockifylab/CuteApps/issues",
 		       "developers", developers,
 		       "designers", designers,
-		       "copyright", _("Copyright \xc2\xa9 2016–2023 GNOME Software contributors"),
+		       "copyright", _("Copyright \xc2\xa9 2016–2023 GNOME Software contributors\nCopyright \xc2\xa9 2026 CuteApps contributors"),
 		       "license-type", GTK_LICENSE_GPL_2_0,
 		       "translator-credits", _("translator-credits"),
 		       NULL);
@@ -1288,7 +1288,7 @@ gs_application_handle_local_options (GApplication *app, GVariantDict *options)
 		g_setenv ("GNOME_SOFTWARE_PREFER_LOCAL", "true", TRUE);
 
 	if (g_variant_dict_contains (options, "version")) {
-		g_print ("gnome-software %s\n", get_version());
+		g_print ("cuteapps %s\n", get_version());
 		return 0;
 	}
 

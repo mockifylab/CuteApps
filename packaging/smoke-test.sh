@@ -1,5 +1,5 @@
 #!/bin/bash
-# Headless launch test for an installed cutefish-software.
+# Headless launch test for an installed cuteapps.
 #
 # Fails if the app emits a single GTK / CSS / libadwaita diagnostic, and reports
 # what it asked the compositor to blur.  Meant for a session-less machine: it
@@ -9,7 +9,7 @@
 #   packaging/smoke-test.sh [binary] [screenshot.png]
 set -u
 
-bin="${1:-cutefish-software}"
+bin="${1:-cuteapps}"
 shot="${2:-}"
 wait_s="${SMOKE_WAIT:-14}"
 log="$(mktemp)"
@@ -37,7 +37,7 @@ xvfb-run -a -s "-screen 0 1440x960x24" dbus-run-session -- bash -c '
 	sleep "$3"
 	if [ -n "$4" ]; then import -silent -window root "$4"; fi
 	for id in $(xwininfo -root -children | grep -oE "0x[0-9a-f]+"); do
-		if xprop -id "$id" WM_CLASS 2>/dev/null | grep -q cutefish-software; then
+		if xprop -id "$id" WM_CLASS 2>/dev/null | grep -q cuteapps; then
 			echo "window $id: $(xprop -id "$id" -notype _KDE_NET_WM_BLUR_BEHIND_REGION 2>&1)"
 			echo "window $id: $(xprop -id "$id" -notype _NET_WM_NAME 2>&1)"
 		fi

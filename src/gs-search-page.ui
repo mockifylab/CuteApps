@@ -14,7 +14,7 @@
             <property name="name">no-search</property>
             <property name="child">
               <object class="AdwStatusPage">
-                <property name="icon_name">org.gnome.Software-symbolic</property>
+                <property name="icon_name">com.cutefish.CuteApps-symbolic</property>
                 <property name="title" translatable="yes">Search for Apps</property>
               </object>
             </property>
@@ -35,7 +35,7 @@
             <property name="name">no-results</property>
             <property name="child">
               <object class="AdwStatusPage" id="noresults_grid_search">
-                <property name="icon_name">org.gnome.Software-symbolic</property>
+                <property name="icon_name">com.cutefish.CuteApps-symbolic</property>
                 <property name="title" translatable="yes">No App Found</property>
               </object>
             </property>

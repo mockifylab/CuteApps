@@ -113,7 +113,7 @@ This package includes the rpm-ostree backend.
 rm %{buildroot}%{gs_plugin_dir}/libgs_plugin_dpkg.so
 
 # make the software center load faster
-desktop-file-edit %{buildroot}%{_datadir}/applications/com.cutefish.Software.desktop \
+desktop-file-edit %{buildroot}%{_datadir}/applications/com.cutefish.CuteApps.desktop \
     --set-key=X-AppInstall-Package --set-value=%{name}
 
 # set up for Fedora
@@ -130,19 +130,19 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/*.desktop
 %files -f %{name}.lang
 %doc AUTHORS README.md
 %license COPYING
-%{_bindir}/cutefish-software
+%{_bindir}/cuteapps
 %{_datadir}/applications/gnome-software-local-file-flatpak.desktop
 %{_datadir}/applications/gnome-software-local-file-fwupd.desktop
 %{_datadir}/applications/gnome-software-local-file-packagekit.desktop
-%{_datadir}/applications/com.cutefish.Software.desktop
+%{_datadir}/applications/com.cutefish.CuteApps.desktop
 %dir %{_datadir}/gnome-software
 %{_datadir}/gnome-software/*.png
-%{_mandir}/man1/cutefish-software.1.gz
-%{_datadir}/icons/hicolor/*/apps/com.cutefish.Software.svg
-%{_datadir}/icons/hicolor/symbolic/apps/org.gnome.Software-symbolic.svg
+%{_mandir}/man1/cuteapps.1.gz
+%{_datadir}/icons/hicolor/*/apps/com.cutefish.CuteApps.svg
+%{_datadir}/icons/hicolor/symbolic/apps/com.cutefish.CuteApps-symbolic.svg
 %{_datadir}/gnome-software/featured-*.svg
 %{_datadir}/gnome-software/featured-*.jpg
-%{_datadir}/metainfo/com.cutefish.Software.metainfo.xml
+%{_datadir}/metainfo/com.cutefish.CuteApps.metainfo.xml
 %{_datadir}/metainfo/org.gnome.Software.Plugin.Epiphany.metainfo.xml
 %{_datadir}/metainfo/org.gnome.Software.Plugin.Flatpak.metainfo.xml
 %{_datadir}/metainfo/org.gnome.Software.Plugin.Fwupd.metainfo.xml
@@ -164,15 +164,15 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/*.desktop
 %{gs_plugin_dir}/libgs_plugin_provenance.so
 %{gs_plugin_dir}/libgs_plugin_repos.so
 %{gs_plugin_dir}/libgs_plugin_rewrite-resource.so
-%{_sysconfdir}/xdg/autostart/com.cutefish.Software.desktop
+%{_sysconfdir}/xdg/autostart/com.cutefish.CuteApps.desktop
 %{_datadir}/app-info/xmls/org.gnome.Software.Featured.xml
 %{_datadir}/dbus-1/services/org.freedesktop.PackageKit.service
-%{_datadir}/dbus-1/services/com.cutefish.Software.service
-%{_datadir}/gnome-shell/search-providers/com.cutefish.Software-search-provider.ini
+%{_datadir}/dbus-1/services/com.cutefish.CuteApps.service
+%{_datadir}/gnome-shell/search-providers/com.cutefish.CuteApps-search-provider.ini
 %{_datadir}/glib-2.0/schemas/org.gnome.software.gschema.xml
 %{_datadir}/glib-2.0/schemas/org.gnome.software-fedora.gschema.override
 %{_libexecdir}/gnome-software-cmd
-%{_libexecdir}/cutefish-software-restarter
+%{_libexecdir}/cuteapps-restarter
 
 %files rpm-ostree
 %{gs_plugin_dir}/libgs_plugin_rpm-ostree.so

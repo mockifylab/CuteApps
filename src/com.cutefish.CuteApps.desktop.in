@@ -1,16 +1,16 @@
 [Desktop Entry]
-Name=Software
+Name=CuteApps
 Comment=Add, remove or update software on this computer
 # Translators: Do NOT translate or transliterate this text (this is an icon file name)!
 Icon=@application_id@
-Exec=cutefish-software %U
+Exec=cuteapps %U
 Terminal=false
 Type=Application
 Categories=System;PackageManager;Settings;Cutefish;
 # Translators: Search terms to find this app. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-Keywords=Updates;Upgrade;Sources;Repositories;Preferences;Install;Uninstall;Program;Software;App;Store;
+Keywords=CuteApps;Updates;Upgrade;Sources;Repositories;Preferences;Install;Uninstall;Program;Software;App;Store;
 StartupNotify=true
-StartupWMClass=com.cutefish.Software
+StartupWMClass=cuteapps
 MimeType=x-scheme-handler/appstream;@apthandler@@snaphandler@@flatpakhandler@
 X-GNOME-UsesNotifications=true
 DBusActivatable=true

@@ -1,13 +1,17 @@
 name: build
 
-# Every push, pull request and manual run produces a Trixie .deb and proves the
-# result still launches without a single GTK or CSS diagnostic.
+# Every push, pull request and manual run builds a Trixie .deb and proves the
+# installed binary launches without a single GTK or CSS diagnostic.  Pushing a
+# v* tag additionally publishes a GitHub Release carrying the .deb.
 on:
   push:
     branches: [main, master]
-    tags: ["*"]
+    tags: ["v*"]
   pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   deb:
@@ -43,18 +47,61 @@ jobs:
       - name: Install the package
         run: |
           apt-get install -y --no-install-recommends \
-            ./artifacts/cutefish-software_*_amd64.deb \
+            ./artifacts/cuteapps_*_amd64.deb \
             dbus xvfb xauth x11-utils imagemagick
 
       - name: Launch test
-        run: ./packaging/smoke-test.sh cutefish-software smoke.png
+        run: ./packaging/smoke-test.sh cuteapps smoke.png
 
       - name: Upload package and screenshot
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cutefish-software-${{ github.sha }}
+          name: cuteapps-deb-${{ github.sha }}
           path: |
             artifacts/*.deb
             smoke.png
           if-no-files-found: error
+
+  release:
+    name: Publish GitHub Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: deb
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download the package
+        uses: actions/download-artifact@v4
+        with:
+          name: cuteapps-deb-${{ github.sha }}
+          path: dist
+
+      - name: Collect the release notes
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME#v}"
+          awk -v t="$tag" '
+            /^##[ \t]/ { printing = ($0 ~ "^##[ \t]+v?" t "([ \t-]|$)"); next }
+            printing { print }
+          ' CHANGELOG.md > notes.md
+          if [ ! -s notes.md ]; then
+            printf 'See CHANGELOG.md for the %s highlights.\n' "$GITHUB_REF_NAME" > notes.md
+          fi
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME}"
+          deb="$(ls dist/cuteapps_*_amd64.deb)"
+          if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$tag" --repo "$GITHUB_REPOSITORY" \
+              --title "CuteApps ${tag#v}" --notes-file notes.md
+          fi
+          gh release upload "$tag" "$deb" --repo "$GITHUB_REPOSITORY" --clobber
+          gh release view "$tag" --repo "$GITHUB_REPOSITORY"

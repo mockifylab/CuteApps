@@ -10,8 +10,8 @@ cdata.set('bindir', join_paths(get_option('prefix'),
 # this one is for the background service
 # replace @bindir@
 configure_file(
-  input : 'autostart/com.cutefish.Software.desktop.in',
-  output : 'com.cutefish.Software.desktop',
+  input : 'autostart/com.cutefish.CuteApps.desktop.in',
+  output : 'com.cutefish.CuteApps.desktop',
   install_dir: join_paths(get_option('sysconfdir'), 'xdg/autostart'),
   configuration : cdata
 )

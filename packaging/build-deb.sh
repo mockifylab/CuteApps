@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build a ready-to-install cutefish-software .deb for Debian 13 (Trixie).
+# Build a ready-to-install cuteapps .deb for Debian 13 (Trixie).
 #
 # Run this inside a Trixie chroot or container (see .github/workflows/build.yml);
 # it installs nothing on the host — everything goes into a staging directory.
@@ -8,13 +8,13 @@
 #
 # Options:
 #   -o DIR   where to write the .deb (default: the source directory)
-#   -r REV   Debian revision appended to the upstream version (default: 1cutefish1)
+#   -r REV   Debian revision appended to the project version (default: 1)
 #   -b DIR   existing meson build directory to reuse (default: _debbuild)
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
 out="$root"
-revision="1cutefish1"
+revision="1"
 builddir="_debbuild"
 jobs="$(nproc 2>/dev/null || echo 2)"
 
@@ -71,7 +71,7 @@ command -v dpkg-shlibdeps >/dev/null || {
 meta="$(mktemp -d)"
 trap 'rm -rf "$stage" "$meta"' EXIT
 mkdir -p "$meta/debian"
-printf 'Source: cutefish-software\nBinary: cutefish-software\n' > "$meta/debian/control"
+printf 'Source: cuteapps\nBinary: cuteapps\n' > "$meta/debian/control"
 binaries="$(find "$stage/usr/bin" "$stage/usr/libexec" "$stage/usr/lib" \
 	-type f -perm -u+x ! -name 'libgnomesoftware.so')"
 # libgnomesoftware is private to this package, hence --ignore-missing-info.
@@ -95,14 +95,14 @@ mkdir -p "$stage/DEBIAN"
 install -m 0644 "$control" "$stage/DEBIAN/control"
 install -m 0755 "$root/packaging/deb/postinst" "$stage/DEBIAN/postinst"
 install -m 0755 "$root/packaging/deb/postrm" "$stage/DEBIAN/postrm"
-printf 'cutefish-software (%s) trixie; urgency=medium\n\n  * Packaged from the upstream tree.\n\n -- Cutefish OS Developers <devel@cutefishos.com>  %s\n' \
+printf 'cuteapps (%s) trixie; urgency=medium\n\n  * Packaged from the upstream tree.\n\n -- mockifylab <mockifylab@users.noreply.github.com>  %s\n' \
 	"$pkg_version" "$(date -R)" > "$stage/DEBIAN/changelog"
 
 ( cd "$stage" && find . -path ./DEBIAN -prune -o -type f -print0 | \
   xargs -0 md5sum | sed 's|  \./|  |' > DEBIAN/md5sums )
 
 mkdir -p "$out"
-deb="$out/cutefish-software_${pkg_version}_${arch}.deb"
+deb="$out/cuteapps_${pkg_version}_${arch}.deb"
 dpkg-deb --root-owner-group --build "$stage" "$deb"
 rm -f "$control"
 

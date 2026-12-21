@@ -1,5 +1,5 @@
 project('gnome-software', 'c',
-  version : '48.3',
+  version : '1.0.0',
   license : 'GPL-2.0-or-later',
   default_options : ['warning_level=2', 'c_std=c11'],
   meson_version : '>=1.0.1'
@@ -21,10 +21,10 @@ conf.set_quoted('BUILD_PROFILE', build_profile)
 conf.set('ENABLE_CUTEFISH', 1)
 
 # Cutefish OS ships this as its own application: the store is "Software", so
-# the D-Bus name, the desktop file and the icon are com.cutefish.Software.
+# the D-Bus name, the desktop file and the icon are com.cutefish.CuteApps.
 # The resource prefix and the GSettings schema stay org.gnome.* so that the
 # plugins, the translations and a user's existing settings keep working.
-application_id = 'com.cutefish.Software' + build_profile
+application_id = 'com.cutefish.CuteApps' + build_profile
 conf.set_quoted('APPLICATION_ID', application_id)
 
 # this refers to the gnome-software plugin API version

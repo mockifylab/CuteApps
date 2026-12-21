@@ -1,4 +1,4 @@
-data/metainfo/com.cutefish.Software.metainfo.xml.in
+data/metainfo/com.cutefish.CuteApps.metainfo.xml.in
 data/org.gnome.software.dkms-helper.policy.in.in
 data/org.gnome.software.external-appstream.policy.in.in
 data/org.gnome.software.gschema.xml
@@ -109,7 +109,7 @@ src/gs-upgrade-banner.c
 src/gs-upgrade-banner.ui
 src/gs-utils-error-dialog-simple.ui
 lib/gs-utils.c
-src/org.gnome.Software.desktop.in
+src/com.cutefish.CuteApps.desktop.in
 plugins/dkms/gs-plugin-dkms.c
 plugins/core/gs-plugin-generic-updates.c
 plugins/eos-updater/gs-plugin-eos-updater.c

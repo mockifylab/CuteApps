@@ -190,7 +190,7 @@ gnome_software_sources += cutefish_resources
 gnome_software_dependencies += cutefish_dependencies
 
 executable(
-  'cutefish-software',
+  'cuteapps',
   resources_src,
   gdbus_src,
   sources : gnome_software_sources + enums,
@@ -206,7 +206,7 @@ executable(
 )
 
 executable(
-  'cutefish-software-restarter',
+  'cuteapps-restarter',
   sources : 'gs-restarter.c',
   include_directories : [
     include_directories('..'),
@@ -243,7 +243,7 @@ cdata.set('application_id', application_id)
 
 # replace @bindir@
 configure_file(
-  input : 'org.gnome.Software.service.in',
+  input : 'com.cutefish.CuteApps.service.in',
   output : application_id + '.service',
   install_dir: join_paths(get_option('datadir'), 'dbus-1/services'),
   configuration : cdata
@@ -253,8 +253,8 @@ i18n.merge_file(
   input:
     # replace mime-type handlers
     configure_file(
-      input : 'org.gnome.Software.desktop.in',
-      output : 'org.gnome.Software.desktop.tmp',
+      input : 'com.cutefish.CuteApps.desktop.in',
+      output : 'com.cutefish.CuteApps.desktop.tmp',
       configuration : cdata
     ),
   output: application_id + '.desktop',
@@ -308,14 +308,14 @@ if get_option('snap')
   )
 endif
 
-install_data('com.cutefish.Software-search-provider.ini',
+install_data('com.cutefish.CuteApps-search-provider.ini',
              install_dir : 'share/gnome-shell/search-providers')
 
 if get_option('man')
   xsltproc = find_program('xsltproc')
-  custom_target('manfile-cutefish-software',
-    input: 'cutefish-software.xml',
-    output: 'cutefish-software.1',
+  custom_target('manfile-cuteapps',
+    input: 'cuteapps.xml',
+    output: 'cuteapps.1',
     install: true,
     install_dir: join_paths(get_option('mandir'), 'man1'),
     command: [

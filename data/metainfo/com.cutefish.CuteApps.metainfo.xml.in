@@ -1,18 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Copyright 2013-2016 Richard Hughes <richard@hughsie.com> -->
 <component type="desktop-application">
-  <id>com.cutefish.Software.desktop</id>
+  <id>com.cutefish.CuteApps.desktop</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-2.0-or-later</project_license>
-  <name>Software</name>
+  <name>CuteApps</name>
   <summary>Install and update apps</summary>
   <description>
     <p>
-      Software allows you to find and install new apps and system
-      extensions and remove existing installed apps.
+      CuteApps is the application store for Cutefish OS.  It lets you find and
+      install new apps and system extensions and remove existing installed
+      apps, from APT and Flatpak repositories alike.  It is a fork of the
+      GNOME Software application store, keeping its catalogue engine, its
+      PackageKit, Flatpak and fwupd plugins and its offline update support.
     </p>
     <p>
-      Software showcases featured and popular apps with useful
+      CuteApps showcases featured and popular apps with useful
       descriptions and multiple screenshots per app.
       Apps can be found either through browsing the list of categories
       or by searching.
@@ -36,6 +39,18 @@
    Validate with `appstreamcli validate *.metainfo.xml`
   -->
   <releases>
+    <release date="2026-12-21" version="1.0.0" type="stable">
+      <description>
+        <p>First CuteApps release, built from GNOME Software 48.3:</p>
+        <ul>
+          <li>Rebranded to CuteApps: cuteapps binary, com.cutefish.CuteApps application id, desktop entry and window title</li>
+          <li>Native Cutefish styling: 14px window and card radii, pill controls, 22px window-control plates with coloured dots</li>
+          <li>Dark mode and accent colour followed live from org.cutefish.Services.Appearance over D-Bus</li>
+          <li>Blur behind the window using cutefish-surface-blur-v1 on Wayland and _KDE_NET_WM_BLUR_BEHIND_REGION on X11</li>
+          <li>Full APT, Flatpak/Flathub, PackageKit and fwupd support retained from upstream</li>
+        </ul>
+      </description>
+    </release>
     <release date="2025-06-27" version="48.3" type="stable">
       <description>
         <p>This is a stable release with the following change:</p>
@@ -2775,25 +2790,24 @@
     <kudo>Notifications</kudo>
     <kudo>SearchProvider</kudo>
   </kudos>
-  <url type="bugtracker">https://gitlab.gnome.org/GNOME/gnome-software/-/issues</url>
+  <url type="bugtracker">https://github.com/mockifylab/CuteApps/issues</url>
   <url type="contact">https://discourse.gnome.org/tag/gnome-software</url>
   <url type="contribute">https://welcome.gnome.org/app/Software/</url>
   <url type="donation">https://www.gnome.org/donate/</url>
-  <url type="homepage">https://apps.gnome.org/Software</url>
+  <url type="homepage">https://github.com/mockifylab/CuteApps</url>
   <url type="translate">https://l10n.gnome.org/module/gnome-software/</url>
-  <url type="vcs-browser">https://gitlab.gnome.org/GNOME/gnome-software/</url>
-  <update_contact>richard_at_hughsie.com</update_contact>
-  <compulsory_for_desktop>GNOME</compulsory_for_desktop>
+  <url type="vcs-browser">https://github.com/mockifylab/CuteApps</url>
+  <update_contact>mockifylab@users.noreply.github.com</update_contact>
   <project_group>GNOME</project_group>
   <translation type="gettext">gnome-software</translation>
   <!-- developer_name tag deprecated with Appstream 1.0 -->
-  <developer_name>The GNOME Project</developer_name>
-  <developer id="org.gnome">
-    <name>The GNOME Project</name>
+  <developer_name>mockifylab</developer_name>
+  <developer id="io.github.mockifylab">
+    <name>mockifylab</name>
   </developer>
   <content_rating type="oars-1.1">
     <content_attribute id="social-chat">moderate</content_attribute>
     <content_attribute id="social-info">mild</content_attribute>
   </content_rating>
-  <launchable type="desktop-id">com.cutefish.Software.desktop</launchable>
+  <launchable type="desktop-id">com.cutefish.CuteApps.desktop</launchable>
 </component>
