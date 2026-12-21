@@ -98,7 +98,10 @@ jobs:
         run: |
           set -euo pipefail
           tag="${GITHUB_REF_NAME}"
-          deb="$(ls dist/cuteapps_*_amd64.deb)"
+          # upload-artifact keeps the source directory, so the .deb lands under
+          # dist/artifacts/ rather than dist/.
+          deb="$(find dist -type f -name 'cuteapps_*_amd64.deb' -print -quit)"
+          test -n "$deb"
           if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release create "$tag" --repo "$GITHUB_REPOSITORY" \
               --title "CuteApps ${tag#v}" --notes-file notes.md
