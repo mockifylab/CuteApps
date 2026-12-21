@@ -18,7 +18,13 @@ endif
 
 conf.set_quoted('BUILD_PROFILE', build_profile)
 
-application_id = 'org.gnome.Software' + build_profile
+conf.set('ENABLE_CUTEFISH', 1)
+
+# Cutefish OS ships this as its own application: the store is "Software", so
+# the D-Bus name, the desktop file and the icon are com.cutefish.Software.
+# The resource prefix and the GSettings schema stay org.gnome.* so that the
+# plugins, the translations and a user's existing settings keep working.
+application_id = 'com.cutefish.Software' + build_profile
 conf.set_quoted('APPLICATION_ID', application_id)
 
 # this refers to the gnome-software plugin API version
@@ -160,6 +166,35 @@ libadwaita = dependency('libadwaita-1',
     'vapi=false',
   ]
 )
+
+# ————— Cutefish integration —————
+#
+# The blur request goes to the Cutefish compositor over Wayland and to any
+# KWin-compatible X11 window manager through a property, so both backends are
+# probed rather than assumed.  GTK renamed GdkWindow to GdkSurface and the
+# accessors with it; probe the names this GTK actually exports.
+wayland_client = dependency('wayland-client', required: host_machine.system() == 'linux')
+x11 = dependency('x11', required: false)
+wayland_scanner = find_program('wayland-scanner', required: false)
+
+conf.set('CF_HAVE_WAYLAND', wayland_client.found() and wayland_scanner.found())
+conf.set('CF_HAVE_X11', x11.found())
+
+if cc.has_header_symbol('gtk/gtk.h', 'gtk_native_get_surface', dependencies: gtk)
+  conf.set('CF_HAVE_GTK_NATIVE_GET_SURFACE', 1)
+endif
+if cc.has_header_symbol('gdk/wayland/gdkwayland.h', 'gdk_wayland_surface_get_wl_surface',
+                        dependencies: [gtk, wayland_client])
+  conf.set('CF_HAVE_WAYLAND_SURFACE_GET_WL_SURFACE', 1)
+endif
+if cc.has_header_symbol('gdk/x11/gdkx.h', 'gdk_x11_surface_get_xid',
+                        dependencies: [gtk, x11])
+  conf.set('CF_HAVE_X11_SURFACE_GET_XID', 1)
+endif
+if cc.has_header_symbol('gdk/wayland/gdkwayland.h', 'gdk_wayland_surface_force_next_commit',
+                        dependencies: [gtk, wayland_client])
+  conf.set('CF_HAVE_FORCE_NEXT_COMMIT', 1)
+endif
 
 # This should be available in GLib 2.74
 if meson.get_compiler('c').has_header_symbol('glib.h', 'G_FORMAT_SIZE_ONLY_VALUE', dependencies: glib)

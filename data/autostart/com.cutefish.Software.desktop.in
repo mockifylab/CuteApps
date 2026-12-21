@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Software
+Exec=@bindir@/cutefish-software --gapplication-service
+OnlyShowIn=GNOME;Unity;Cutefish;
+NotShowIn=Budgie
+NoDisplay=true

@@ -510,6 +510,16 @@ gs_updates_page_get_upgrades_cb (GObject *source_object,
 		gs_updates_page_clear_flag (self, GS_UPDATES_PAGE_FLAG_HAS_UPGRADES);
 		gtk_widget_set_visible (self->upgrade_banner, FALSE);
 	} else {
+#ifdef ENABLE_CUTEFISH
+		/* The release-upgrade banner drives the OSTree and Flatpak
+		 * "upgrade your distro" flow.  Cutefish OS upgrades its system
+		 * through the APT transaction on this same page, so the banner
+		 * would only offer something the session does not do. */
+		g_debug ("got %u upgrade(s), not shown on Cutefish OS",
+			 gs_app_list_length (list));
+		gs_updates_page_clear_flag (self, GS_UPDATES_PAGE_FLAG_HAS_UPGRADES);
+		gtk_widget_set_visible (self->upgrade_banner, FALSE);
+#else
 		/* rely on the app list already being sorted with the
 		 * chronologically newest release last */
 		GsApp *app = gs_app_list_index (list, gs_app_list_length (list) - 1);
@@ -517,6 +527,7 @@ gs_updates_page_get_upgrades_cb (GObject *source_object,
 		gs_upgrade_banner_set_app (GS_UPGRADE_BANNER (self->upgrade_banner), app);
 		gs_updates_page_set_flag (self, GS_UPDATES_PAGE_FLAG_HAS_UPGRADES);
 		gtk_widget_set_visible (self->upgrade_banner, TRUE);
+#endif
 	}
 
 	/* only when both set */

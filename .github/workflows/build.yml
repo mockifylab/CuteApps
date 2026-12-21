@@ -1,0 +1,60 @@
+name: build
+
+# Every push, pull request and manual run produces a Trixie .deb and proves the
+# result still launches without a single GTK or CSS diagnostic.
+on:
+  push:
+    branches: [main, master]
+    tags: ["*"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  deb:
+    name: Debian 13 (Trixie) package
+    runs-on: ubuntu-latest
+    container:
+      image: debian:13
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      BUILD_DEPS: >-
+        build-essential meson ninja-build pkg-config gettext dpkg-dev
+        gtk-doc-tools docbook-xml docbook-xsl xsltproc itstool libxml2-utils
+        desktop-file-utils shared-mime-info iso-codes appstream
+        libgtk-4-dev libadwaita-1-dev libglib2.0-dev
+        libxmlb-dev libappstream-dev libjson-glib-dev libsoup-3.0-dev
+        libpackagekit-glib2-dev libflatpak-dev libfwupd-dev libjcat-dev
+        libpolkit-gobject-1-dev libpolkit-agent-1-dev libostree-dev
+        libmalcontent-0-dev libgudev-1.0-dev libgdk-pixbuf-2.0-dev
+        libsecret-1-dev libwayland-dev wayland-protocols libx11-dev
+        libxkbcommon-dev gsettings-desktop-schemas-dev uuid-dev
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends $BUILD_DEPS
+
+      - name: Build
+        run: ./packaging/build-deb.sh -o "$GITHUB_WORKSPACE/artifacts"
+
+      - name: Install the package
+        run: |
+          apt-get install -y --no-install-recommends \
+            ./artifacts/cutefish-software_*_amd64.deb \
+            dbus xvfb xauth x11-utils imagemagick
+
+      - name: Launch test
+        run: ./packaging/smoke-test.sh cutefish-software smoke.png
+
+      - name: Upload package and screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cutefish-software-${{ github.sha }}
+          path: |
+            artifacts/*.deb
+            smoke.png
+          if-no-files-found: error

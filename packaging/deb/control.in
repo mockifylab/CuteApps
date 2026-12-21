@@ -1,0 +1,25 @@
+Package: cutefish-software
+Architecture: @@ARCH@@
+Section: gnome
+Priority: optional
+Maintainer: Cutefish OS Developers <devel@cutefishos.com>
+Version: @@VERSION@@
+Installed-Size: @@INSTALLED_SIZE@@
+Depends: ${shlibs:Depends}, ${misc:Depends}, dconf-gsettings-backend | gsettings-backend, desktop-file-utils, hicolor-icon-theme, iso-codes, shared-mime-info, packagekit (>= 1.2.0), flatpak (>= 1.2.0), appstream (>= 1.0.0)
+Recommends: fwupd (>= 1.8), yelp, malcontent-gui
+Suggests: apt-config-icons
+Conflicts: gnome-software, gnome-software-common
+Replaces: gnome-software, gnome-software-common
+Breaks: gnome-software, gnome-software-common
+Description: Cutefish application store
+ A desktop-neutral software centre for Cutefish OS: browse, install and update
+ applications and add-ons from APT and Flatpak repositories, with offline
+ updates, firmware upgrades and driver support through PackageKit and fwupd.
+ .
+ The interface follows the Cutefish design language — glassy 14px cards, pill
+ controls, and light/dark themes and accent colours read live from the
+ org.cutefish.Services.Appearance service — and asks the Cutefish compositor
+ for background blur, falling back to the KDE blur-behind hint on X11.
+ .
+ This package replaces GNOME Software and provides the same plugin, catalogue
+ and metadata directories.

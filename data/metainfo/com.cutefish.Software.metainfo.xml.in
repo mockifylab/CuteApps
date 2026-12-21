@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Copyright 2013-2016 Richard Hughes <richard@hughsie.com> -->
 <component type="desktop-application">
-  <id>org.gnome.Software.desktop</id>
+  <id>com.cutefish.Software.desktop</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-2.0-or-later</project_license>
   <name>Software</name>
@@ -19,36 +19,6 @@
       It also allows you to update your system using an offline update.
     </p>
   </description>
-  <screenshots>
-    <screenshot type="default">
-      <image>https://gitlab.gnome.org/GNOME/gnome-software/raw/HEAD/data/metainfo/ss-overview.png</image>
-      <caption>Overview panel</caption>
-    </screenshot>
-    <screenshot>
-      <image>https://gitlab.gnome.org/GNOME/gnome-software/raw/HEAD/data/metainfo/ss-details.png</image>
-      <caption>Details panel</caption>
-    </screenshot>
-    <screenshot>
-      <image>https://gitlab.gnome.org/GNOME/gnome-software/raw/HEAD/data/metainfo/ss-details2.png</image>
-      <caption>Details panel</caption>
-    </screenshot>
-    <screenshot>
-      <image>https://gitlab.gnome.org/GNOME/gnome-software/raw/HEAD/data/metainfo/ss-installed.png</image>
-      <caption>Installed panel</caption>
-    </screenshot>
-    <screenshot>
-      <image>https://gitlab.gnome.org/GNOME/gnome-software/raw/HEAD/data/metainfo/ss-up-to-date.png</image>
-      <caption>Updates panel</caption>
-    </screenshot>
-    <screenshot>
-      <image>https://gitlab.gnome.org/GNOME/gnome-software/raw/HEAD/data/metainfo/ss-updates.png</image>
-      <caption>Updates panel</caption>
-    </screenshot>
-    <screenshot>
-      <image>https://gitlab.gnome.org/GNOME/gnome-software/raw/HEAD/data/metainfo/ss-updates-details.png</image>
-      <caption>The update details</caption>
-    </screenshot>
-  </screenshots>
 
   <recommends>
     <!-- Works on desktops or touchscreen devices -->
@@ -2825,5 +2795,5 @@
     <content_attribute id="social-chat">moderate</content_attribute>
     <content_attribute id="social-info">mild</content_attribute>
   </content_rating>
-  <launchable type="desktop-id">org.gnome.Software.desktop</launchable>
+  <launchable type="desktop-id">com.cutefish.Software.desktop</launchable>
 </component>

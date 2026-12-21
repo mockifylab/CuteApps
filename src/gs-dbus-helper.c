@@ -803,7 +803,7 @@ export_objects (GsDbusHelper *dbus_helper)
 	                  G_CALLBACK (handle_modify2_install_printer_drivers), dbus_helper);
 
 	/* Look up our own localized name and export it as a property on the bus */
-	app_info = g_desktop_app_info_new ("org.gnome.Software.desktop");
+	app_info = g_desktop_app_info_new (APPLICATION_ID ".desktop");
 	if (app_info != NULL) {
 		const gchar *app_name = g_app_info_get_name (G_APP_INFO (app_info));
 		if (app_name != NULL)

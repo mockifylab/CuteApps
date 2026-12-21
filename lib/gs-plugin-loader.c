@@ -2682,11 +2682,15 @@ gs_plugin_loader_init (GsPluginLoader *plugin_loader)
 	gchar *match;
 	gchar **projects;
 	guint i;
+#ifndef ENABLE_CUTEFISH
 	g_autofree gchar *review_server = NULL;
 	g_autofree gchar *user_hash = NULL;
+#endif
 	g_autoptr(GError) local_error = NULL;
+#ifndef ENABLE_CUTEFISH
 	const guint64 odrs_review_max_cache_age_secs = 237000;  /* 1 week */
 	const guint odrs_review_n_results_max = 50;
+#endif
 	const gchar *locale;
 
 	plugin_loader->setup_complete_cancellable = g_cancellable_new ();
@@ -2725,6 +2729,13 @@ gs_plugin_loader_init (GsPluginLoader *plugin_loader)
 	plugin_loader->category_manager = gs_category_manager_new ();
 
 	/* set up the ODRS provider */
+#ifdef ENABLE_CUTEFISH
+	/* Cutefish OS has no ODRS deployment: the review server is a GNOME and
+	 * Fedora OSTree service, and reaching it is the one place this app sends
+	 * a salted hash of the machine and user IDs off the box.  Ratings and
+	 * reviews simply stay absent, as they are on any other plugin set. */
+	plugin_loader->odrs_provider = NULL;
+#else
 
 	/* get the machine+user ID hash value */
 	user_hash = gs_utils_get_user_hash (&local_error);
@@ -2762,6 +2773,7 @@ gs_plugin_loader_init (GsPluginLoader *plugin_loader)
 									     odrs_soup_session);
 		}
 	}
+#endif
 
 	/* the settings key sets the initial override */
 	plugin_loader->disallow_updates = g_hash_table_new (g_direct_hash, g_direct_equal);

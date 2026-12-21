@@ -1,0 +1,453 @@
+/* cutefish.css — the Cutefish look for a GTK4 / libadwaita window.
+ *
+ * Structural rules only.  Every colour comes from the @define-color names the
+ * generator in cf-theme.c emits from cutefish-toolkit's Theme, so a change to
+ * dark mode or the accent rewrites the palette block and leaves this file
+ * alone.
+ *
+ * Radii and spacing are the toolkit's: small 8, medium 10, big 12, huge 14,
+ * window 14; spacing 6, 9, 12.
+ */
+
+/* ————————————————————————— window ————————————————————————— */
+
+/* The compositor rounds and shadows a Cutefish window, so the surface is the
+ * body: no client-side shadow margins, which also keeps the blur rectangle the
+ * toolkit's cutefish-surface-blur-v1 asks for exactly right. */
+window.cutefish {
+  margin: 0;
+  border-radius: 14px;
+  background-color: @cf_window;
+  box-shadow: none;
+}
+
+window.cutefish.csd {
+  box-shadow: none;
+}
+
+window.cutefish:backdrop {
+  background-color: @cf_window;
+}
+
+/* Server-side decorations: the frame is not ours, so neither are the corners
+ * or the translucent fill. */
+window.cutefish.cf-ssd,
+window.cutefish.cf-ssd decoration {
+  border-radius: 0;
+  background-color: @cf_background;
+}
+
+/* Without a compositor blur the translucent fill would only smear whatever the
+ * window manager left behind; stay opaque instead. */
+window.cutefish.cf-opaque {
+  background-color: @cf_background;
+}
+
+dialog,
+dialog .background,
+message,
+message.background {
+  background-color: @cf_surface;
+  border-radius: 14px;
+}
+
+/* ————————————————————————— header bar ————————————————————————— */
+
+window.cutefish headerbar,
+window.cutefish .titlebar {
+  min-height: 46px;
+  padding-left: 12px;
+  padding-right: 12px;
+  border: none;
+  box-shadow: none;
+  background: none;
+  background-color: transparent;
+  color: @cf_text;
+}
+
+window.cutefish headerbar:backdrop,
+window.cutefish .titlebar:backdrop {
+  color: @cf_text_dim;
+}
+
+/* The hairline under a header is HeaderSeparator in the toolkit: text at 8 %
+ * light, 12 % dark, never a hard grey. */
+window.cutefish headerbar.bottom-bar,
+window.cutefish .top-bar {
+  border-bottom: 1px solid @cf_separator;
+}
+
+window.cutefish headerbar .title {
+  font-weight: bold;
+  color: @cf_text;
+}
+
+/* ————————————————————— window controls —————————————————————
+ * 22 logical pixels each, 6 apart, the plate style with a glyph; the coloured
+ * style is a 14 pixel dot with the glyph only under the pointer. */
+
+window.cutefish windowcontrols {
+  margin: 0;
+}
+
+window.cutefish windowcontrols button {
+  min-width: 22px;
+  min-height: 22px;
+  padding: 0;
+  /* GTK 4 has no CSS spacing for boxes, so the toolkit's 6 px between window
+   * controls is carried by the buttons themselves. */
+  margin: 0 3px;
+  border: 1px solid @cf_separator;
+  border-radius: 8px;
+  background-color: @cf_control;
+  background-image: none;
+  box-shadow: none;
+  color: @cf_text;
+  -gtk-icon-size: 16px;
+}
+
+window.cutefish windowcontrols button:hover {
+  background-color: @cf_control_hover;
+}
+
+window.cutefish windowcontrols button:active {
+  background-color: @cf_control_press;
+}
+
+window.cutefish.cf-colored-controls windowcontrols button {
+  min-width: 14px;
+  min-height: 14px;
+  margin: 0 1px;
+  border-radius: 7px;
+  border-width: 0;
+  color: transparent;
+  -gtk-icon-size: 0;
+}
+
+window.cutefish.cf-colored-controls windowcontrols button image {
+  opacity: 0;
+}
+
+window.cutefish.cf-colored-controls windowcontrols button.close {
+  background-color: #ee5a6a;
+}
+
+window.cutefish.cf-colored-controls windowcontrols button.minimize {
+  background-color: #f4b63f;
+}
+
+window.cutefish.cf-colored-controls windowcontrols button.maximize {
+  background-color: #3cc68a;
+}
+
+window.cutefish.cf-colored-controls windowcontrols button:disabled {
+  background-color: @cf_control;
+  opacity: 0.4;
+}
+
+/* ————————————————————————— buttons ————————————————————————— */
+
+button {
+  border-radius: 10px;
+  background-color: @cf_control;
+  background-image: none;
+  border: 1px solid transparent;
+  box-shadow: none;
+  color: @cf_text;
+  padding: 6px 12px;
+}
+
+button:hover {
+  background-color: @cf_control_hover;
+}
+
+button:active,
+button:checked {
+  background-color: @cf_control_press;
+}
+
+button:focus-visible,
+entry:focus {
+  outline-color: @cf_focus;
+  outline-width: 2px;
+  outline-offset: 0;
+}
+
+button.text-button {
+  padding: 6px 14px;
+}
+
+/* Install, update, remove: the pills. */
+button.pill,
+button.suggested-action,
+button.destructive-action,
+window.cutefish button.install,
+window.cutefish button.remove,
+#button_action,
+#button_update {
+  border-radius: 9999px;
+  padding: 6px 18px;
+  min-height: 20px;
+}
+
+button.suggested-action {
+  background-color: @cf_accent;
+  color: @cf_on_accent;
+}
+
+button.suggested-action:hover {
+  background-color: @cf_accent_hover;
+}
+
+button.suggested-action:active,
+button.suggested-action:checked {
+  background-color: @cf_accent_press;
+}
+
+button.destructive-action {
+  background-color: @cf_destructive;
+  color: #ffffff;
+}
+
+button.flat,
+button.image-button,
+button.text-button.flat {
+  background-color: transparent;
+  background-image: none;
+  border-color: transparent;
+}
+
+button.flat:hover,
+button.image-button:hover {
+  background-color: @cf_alt;
+}
+
+button.circular,
+button.crop circle,
+togglebutton.circular {
+  border-radius: 9999px;
+  padding: 6px;
+  min-width: 24px;
+  min-height: 24px;
+}
+
+/* A sidebar entry is a row, not a button; the toolkit rounds it at 8. */
+.navigation-sidebar button,
+.sidebar button {
+  border-radius: 8px;
+}
+
+/* ————————————————————————— entries ————————————————————————— */
+
+entry,
+spinbutton,
+combobox box.linked > button {
+  background-color: @cf_control;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  box-shadow: none;
+  padding: 6px 10px;
+  color: @cf_text;
+}
+
+entry:focus,
+spinbutton:focus-within {
+  border-color: @cf_accent;
+  background-color: @cf_surface;
+}
+
+entry search,
+entry image {
+  color: @cf_text_dim;
+}
+
+/* ————————————————————— lists, cards, rows ————————————————————— */
+
+card,
+.card {
+  background-color: @cf_card;
+  border: 1px solid @cf_card_border;
+  border-radius: 14px;
+  box-shadow: none;
+  margin: 0;
+  padding: 0;
+}
+
+boxedlist,
+.boxed-list,
+listview,
+list {
+  background-color: @cf_card;
+  border-radius: 14px;
+  border: 1px solid @cf_card_border;
+}
+
+boxedlist row,
+.boxed-list row,
+list row,
+listbox row {
+  background-color: transparent;
+  border: none;
+  padding: 9px 12px;
+  color: @cf_text;
+}
+
+/* Hairlines between rows, the toolkit's Separator. */
+boxedlist row + row,
+list row + row,
+listbox row + row {
+  border-top: 1px solid @cf_separator;
+}
+
+list row:selected,
+listbox row:selected,
+treeview.view:selected {
+  background-color: @cf_accent_select;
+  color: @cf_text;
+}
+
+list row:active,
+listbox row:active {
+  background-color: @cf_row_active;
+}
+
+.navigation-sidebar,
+.sidebar,
+overviewsidebar,
+stackswitcher {
+  background-color: transparent;
+}
+
+.navigation-sidebar row,
+.sidebar row {
+  border-radius: 8px;
+  margin: 0 6px;
+  padding: 6px 9px;
+}
+
+.navigation-sidebar row:selected,
+.sidebar row:selected {
+  background-color: @cf_accent_select;
+}
+
+/* ————————————————————————— tiles —————————————————————————
+ * Category and featured tiles are the big radius with pill-ish padding. */
+
+.context-tile,
+.category-tile,
+applicationtile,
+box.context-tile {
+  border-radius: 14px;
+  background-color: @cf_card;
+  border: 1px solid @cf_card_border;
+  padding: 12px;
+}
+
+.context-tile:hover,
+.category-tile:hover,
+applicationtile:hover {
+  background-color: @cf_control_hover;
+}
+
+/* ————————————————————— banners and infobars ————————————————————— */
+
+banner,
+infobar > revealer > box {
+  background-color: @cf_alt;
+  border: none;
+  border-radius: 12px;
+  margin: 6px;
+  padding: 9px 12px;
+  color: @cf_text;
+}
+
+infobar.warning > revealer > box {
+  background-color: @cf_warning_bg;
+}
+
+infobar.error > revealer > box {
+  background-color: @cf_error_bg;
+}
+
+/* ————————————————————————— misc ————————————————————————— */
+
+progressbar trough {
+  background-color: @cf_alt;
+  border-radius: 9999px;
+}
+
+progressbar progress {
+  background-color: @cf_accent;
+  border-radius: 9999px;
+}
+
+levelbar block.filled {
+  background-color: @cf_accent;
+}
+
+switch:checked,
+checkbutton:checked,
+radiobutton:checked {
+  background-color: @cf_accent;
+}
+
+scrollbar slider {
+  background-color: @cf_text_dim;
+  border-radius: 9999px;
+  min-width: 6px;
+  min-height: 40px;
+}
+
+popover,
+popover.background,
+popover.contents {
+  background-color: @cf_surface;
+  border: 1px solid @cf_card_border;
+  border-radius: 12px;
+  padding: 6px;
+}
+
+popover modelbutton,
+popover button {
+  border-radius: 8px;
+}
+
+menubutton > button.combo {
+  border-radius: 10px;
+}
+
+tooltip.background {
+  background-color: @cf_surface;
+  border: 1px solid @cf_card_border;
+  border-radius: 10px;
+}
+
+label {
+  color: @cf_text;
+}
+
+.dim-label,
+dim-label {
+  color: @cf_text_dim;
+}
+
+window.cutefish .title-1,
+window.cutefish .title-2,
+window.cutefish .title-3,
+window.cutefish .title,
+window.cutefish heading {
+  color: @cf_text;
+}
+
+window.cutefish .caption,
+window.cutefish .subtitle {
+  color: @cf_text_dim;
+}
+
+notebook header tabs tab {
+  border-radius: 10px;
+}
+
+spinbutton entry {
+  border-radius: 10px;
+}

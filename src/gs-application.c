@@ -28,6 +28,8 @@
 #include "gs-update-monitor.h"
 #include "gs-shell-search-provider.h"
 
+#include "cutefish/cf-chrome.h"
+
 #define ENABLE_REPOS_DIALOG_CONF_KEY "enable-repos-dialog"
 
 struct _GsApplication {
@@ -1052,6 +1054,17 @@ static void startup_cb (GObject      *source_object,
                         gpointer      user_data);
 
 static void
+cf_active_window_cb (GObject      *G_GNUC_UNUSED object,
+		     GParamSpec   *G_GNUC_UNUSED pspec,
+		     gpointer       user_data)
+{
+	GtkWindow *window = gtk_application_get_active_window (GTK_APPLICATION (user_data));
+
+	if (window != NULL)
+		cf_chrome_window (window);
+}
+
+static void
 gs_application_startup (GApplication *application)
 {
 	GSettings *settings;
@@ -1061,6 +1074,15 @@ gs_application_startup (GApplication *application)
 	const gchar *tmp;
 
 	G_APPLICATION_CLASS (gs_application_parent_class)->startup (application);
+
+	/* The Cutefish look: design tokens as a stylesheet, the session
+	 * appearance over D-Bus, window controls at the start, and blur.  GTK 4
+	 * has no window-created signal, so the active-window notification is the
+	 * hook that catches every later toplevel; cf_chrome_window() ignores a
+	 * window it already styled. */
+	g_signal_connect (application, "notify::active-window",
+			  G_CALLBACK (cf_active_window_cb), application);
+	cf_chrome_startup ();
 
 	gs_application_add_wrapper_actions (application);
 
@@ -1101,6 +1123,7 @@ gs_application_startup (GApplication *application)
 
 	app->main_window = GTK_WINDOW (app->shell);
 	gtk_application_add_window (GTK_APPLICATION (app), app->main_window);
+	cf_chrome_window (app->main_window);
 
 	gs_application_update_software_sources_presence (application);
 

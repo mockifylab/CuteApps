@@ -1,0 +1,23 @@
+#!/bin/sh
+# Rebuild the same caches after removal, so a reinstated GNOME Software (or any
+# other package sharing them) sees up to date data.
+set -e
+
+case "$1" in
+	remove|configure|abort-upgrade|abort-configure)
+		if [ -x /usr/bin/glib-compile-schemas ] && \
+		   [ -d /usr/share/glib-2.0/schemas ]; then
+			glib-compile-schemas /usr/share/glib-2.0/schemas
+		fi
+		if [ -x /usr/bin/gtk-update-icon-cache ] && \
+		   [ -d /usr/share/icons/hicolor ]; then
+			gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor
+		fi
+		if [ -x /usr/bin/update-desktop-database ] && \
+		   [ -d /usr/share/applications ]; then
+			update-desktop-database -q /usr/share/applications
+		fi
+		;;
+esac
+
+exit 0

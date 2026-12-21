@@ -1,4 +1,4 @@
-data/metainfo/org.gnome.Software.metainfo.xml.in
+data/metainfo/com.cutefish.Software.metainfo.xml.in
 data/org.gnome.software.dkms-helper.policy.in.in
 data/org.gnome.software.external-appstream.policy.in.in
 data/org.gnome.software.gschema.xml

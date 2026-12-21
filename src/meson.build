@@ -137,8 +137,60 @@ if get_option('mogwai')
   gnome_software_dependencies += [mogwai_schedule_client]
 endif
 
+# ————— Cutefish integration —————
+#
+# cf-theme, cf-appearance, cf-blur and cf-chrome turn the GNOME look into the
+# Cutefish one: the toolkit's design tokens as a GTK stylesheet, a live client
+# for org.cutefish.Services.Appearance, and the compositor blur.
+
+cutefish_sources = files(
+  'cutefish/cf-theme.c',
+  'cutefish/cf-appearance.c',
+  'cutefish/cf-blur.c',
+  'cutefish/cf-chrome.c',
+)
+
+cutefish_resources = gnome.compile_resources(
+  'cf-resources',
+  'cutefish/cutefish.gresource.xml',
+  source_dir : 'cutefish',
+  c_name : 'cf',
+)
+
+cutefish_dependencies = []
+
+if conf.get('CF_HAVE_WAYLAND')
+  # The blur protocol ships with cutefish-toolkit; generate the client code from
+  # its XML instead of carrying a copy of a header that would go stale.
+  cutefish_blur_protocol = custom_target(
+    'cutefish-surface-blur-v1-protocol',
+    input : 'cutefish/protocols/cutefish-surface-blur-v1.xml',
+    output : 'cutefish-surface-blur-v1-client-protocol.h',
+    command : [ wayland_scanner, 'client-header', '@INPUT@', '@OUTPUT@' ],
+  )
+  # The interface struct and request marshallers live in the generated code,
+  # which has to be compiled in as well or the bind() call stays unresolved.
+  cutefish_blur_protocol_code = custom_target(
+    'cutefish-surface-blur-v1-code',
+    input : 'cutefish/protocols/cutefish-surface-blur-v1.xml',
+    output : 'cutefish-surface-blur-v1-protocol.c',
+    command : [ wayland_scanner, 'private-code', '@INPUT@', '@OUTPUT@' ],
+  )
+  cutefish_sources += cutefish_blur_protocol
+  cutefish_sources += cutefish_blur_protocol_code
+  cutefish_dependencies += wayland_client
+endif
+
+if conf.get('CF_HAVE_X11')
+  cutefish_dependencies += x11
+endif
+
+gnome_software_sources += cutefish_sources
+gnome_software_sources += cutefish_resources
+gnome_software_dependencies += cutefish_dependencies
+
 executable(
-  'gnome-software',
+  'cutefish-software',
   resources_src,
   gdbus_src,
   sources : gnome_software_sources + enums,
@@ -154,7 +206,7 @@ executable(
 )
 
 executable(
-  'gnome-software-restarter',
+  'cutefish-software-restarter',
   sources : 'gs-restarter.c',
   include_directories : [
     include_directories('..'),
@@ -256,14 +308,14 @@ if get_option('snap')
   )
 endif
 
-install_data('org.gnome.Software-search-provider.ini',
+install_data('com.cutefish.Software-search-provider.ini',
              install_dir : 'share/gnome-shell/search-providers')
 
 if get_option('man')
   xsltproc = find_program('xsltproc')
-  custom_target('manfile-gnome-software',
-    input: 'gnome-software.xml',
-    output: 'gnome-software.1',
+  custom_target('manfile-cutefish-software',
+    input: 'cutefish-software.xml',
+    output: 'cutefish-software.1',
     install: true,
     install_dir: join_paths(get_option('mandir'), 'man1'),
     command: [

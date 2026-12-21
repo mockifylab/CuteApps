@@ -19,3 +19,10 @@ subprojects/sassc/
 subprojects/sysprof/
 subprojects/wayland-protocols.wrap
 subprojects/wayland-protocols/
+
+# Cutefish fork build output
+_build/
+_debbuild/
+artifacts/
+*.deb
+packaging/deb/control.gen
